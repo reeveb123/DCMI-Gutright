@@ -1,0 +1,479 @@
+/* ==========================
+   GLOBAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+:root{
+    --white:#ffffff;
+    --light:#f8fff2;
+    --green:#8BC34A;
+    --green-light:#AED581;
+    --dark:#3d6f2d;
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:25px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:2rem;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:800;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#dcedc8;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+.carousel{
+    width:100%;
+    height:100%;
+    position:relative;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.overlay h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.overlay p{
+    font-size:1.2rem;
+    max-width:700px;
+}
+
+/* ==========================
+   MARKETPLACE
+========================== */
+
+#availability{
+    background:var(--light);
+    padding:100px 7%;
+    text-align:center;
+}
+
+#availability h2{
+    font-size:2.5rem;
+    margin-bottom:50px;
+    color:var(--dark);
+}
+
+.marketplaces{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:60px;
+}
+
+.market{
+    text-decoration:none;
+    color:var(--dark);
+    transition:.3s;
+}
+
+/* ✅ CONTINUOUS TILT ANIMATION */
+.market i{
+    font-size:70px;
+    color:var(--green);
+    display:inline-block;
+    transform-origin:center;
+    animation:tilt 3s ease-in-out infinite;
+}
+
+.market:nth-child(2) i{
+    animation-delay:.3s;
+}
+
+.market:nth-child(3) i{
+    animation-delay:.6s;
+}
+
+@keyframes tilt{
+    0%{ transform:rotate(0deg) translateY(0); }
+    25%{ transform:rotate(-6deg) translateY(-3px); }
+    50%{ transform:rotate(6deg) translateY(0); }
+    75%{ transform:rotate(-4deg) translateY(3px); }
+    100%{ transform:rotate(0deg) translateY(0); }
+}
+
+.market span{
+    display:block;
+    margin-top:15px;
+    font-weight:700;
+}
+
+/* ==========================
+   BENEFITS
+========================== */
+
+#benefits{
+    padding:100px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:2.8rem;
+    color:var(--dark);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.card i{
+    font-size:50px;
+    color:var(--green);
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.card p{
+    line-height:1.8;
+}
+
+/* ==========================
+   PRODUCT
+========================== */
+
+#product{
+    background:var(--light);
+    padding:100px 7%;
+}
+
+.product-container{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.product-image{
+    flex:1;
+}
+
+.product-image img{
+    width:100%;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.product-content{
+    flex:1;
+}
+
+.product-content h2{
+    font-size:3rem;
+    color:var(--dark);
+    margin-bottom:20px;
+}
+
+.product-content p{
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.product-content ul{
+    padding-left:20px;
+}
+
+.product-content li{
+    margin-bottom:12px;
+}
+
+/* ==========================
+   CTA
+========================== */
+
+.cta{
+    padding:100px 20px;
+    text-align:center;
+
+    background:linear-gradient(135deg,var(--green-light),var(--green));
+    color:white;
+}
+
+.cta h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    font-size:1.1rem;
+}
+
+.cta a{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 40px;
+    background:white;
+    color:var(--dark);
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+}
+
+/* ==========================
+   FAQ
+========================== */
+
+#faq{
+    padding:100px 7%;
+}
+
+#faq h2{
+    text-align:center;
+    margin-bottom:50px;
+    color:var(--dark);
+}
+
+.faq-item{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.faq-item h3{
+    margin-bottom:10px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+    background:#f2f2f2;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer h3{
+    color:var(--dark);
+    margin-bottom:10px;
+}
+
+/* ==========================
+   ATC FAN MENU (JS CONTROLLED)
+========================== */
+
+.atc-badge{
+    position:fixed;
+    right:40px;
+    bottom:40px;
+    z-index:99999;
+}
+
+.atc-logo{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:contain;
+    background:white;
+    padding:8px;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+    transition:.3s;
+}
+
+.atc-logo:hover{
+    transform:scale(1.08);
+}
+
+.bubble {
+    position: absolute;
+    /* Center the bubble point precisely relative to the 80x80px logo container */
+    left: 40px; 
+    top: 40px;
+    margin-left: -32px; /* Negative half of circleSize (64px / 2) */
+    margin-top: -32px;  /* Negative half of circleSize (64px / 2) */
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 0.7rem;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,.12);
+
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+    pointer-events: none;
+    
+    transition: transform .5s cubic-bezier(.16,1.2,.3,1), opacity .2s ease;
+}
+
+.bubble:hover{
+    background:var(--green);
+    color:white;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .overlay h1{
+        font-size:2.4rem;
+    }
+
+    .overlay p{
+        font-size:1rem;
+    }
+
+    .product-container{
+        flex-direction:column;
+    }
+
+    .atc-logo{
+        width:65px;
+        height:65px;
+    }
+
+    .bubble{
+        width:90px;
+        height:45px;
+        font-size:.7rem;
+    }
+}.atc-badge {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    z-index: 99999;
+    
+    /* ✅ NEW: Hide it by default and set up a smooth transition */
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.atc-badge.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.atc-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2; /* Keeps the badge on top of the animation path */
+}
+body{
+    overflow-x:hidden;
+}
